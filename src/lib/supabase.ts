@@ -11,7 +11,8 @@ if (!isSupabaseConfigured) {
   console.warn('Supabase is not configured. Copy .env.example to .env and fill in your project URL and anon key.');
 }
 
-export const supabase = createClient(url ?? 'https://placeholder.supabase.co', anonKey ?? 'placeholder', {
+// `||` (not `??`): CI passes unset secrets as empty strings.
+export const supabase = createClient(url || 'https://placeholder.supabase.co', anonKey || 'placeholder', {
   auth: {
     storage: Platform.OS === 'web' && typeof window === 'undefined' ? undefined : AsyncStorage,
     autoRefreshToken: true,
