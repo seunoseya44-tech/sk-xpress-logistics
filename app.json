@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "Sk Xpress Logistics",
+    "slug": "sk-xpress-logistics",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "skxpress",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "ng.com.skxpress.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SK Xpress shares your location with customers while you are delivering their parcel.",
+        "NSCameraUsageDescription": "SK Xpress uses the camera to take proof-of-delivery photos.",
+        "NSPhotoLibraryUsageDescription": "SK Xpress uses your photos to add bike pictures to the catalogue."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "ng.com.skxpress.app",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ]
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "name": "SK Xpress Logistics",
+      "themeColor": "#E84C05"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 220
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SK Xpress shares your location with customers while you are delivering their parcel."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "SK Xpress uses the camera to take proof-of-delivery photos.",
+          "photosPermission": "SK Xpress uses your photos to add bike pictures to the catalogue."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
