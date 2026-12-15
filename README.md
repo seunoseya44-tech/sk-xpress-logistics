@@ -91,10 +91,10 @@ npx eas-cli@latest build --platform ios --profile production     # needs Apple D
 1. Push this folder to a GitHub repo.
 2. Repo → Settings → Secrets → Actions: add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
 3. Repo → Settings → Pages → Source: **GitHub Actions**.
-4. Every push to `main` deploys. Admins log in at the site root; customers can track at `/track`.
-   - If the site is served from a sub-path (`username.github.io/repo-name`), add
-     `"baseUrl": "/repo-name"` under `experiments` in `app.json`. A custom domain
-     (e.g. `app.skxpress.com.ng`) needs no change.
+4. Every push to `main` deploys to https://seunoseya44-tech.github.io/sk-xpress-logistics/
+   (admins sign in there; customers track at `/sk-xpress-logistics/track`).
+   - The sub-path comes from `"baseUrl": "/sk-xpress-logistics"` under `experiments` in `app.json`.
+     Remove it if you move to a custom domain such as `app.skxpress.com.ng`.
 
 The `supabase-keepalive` workflow pings the database every 3 days so the free project never pauses.
 
