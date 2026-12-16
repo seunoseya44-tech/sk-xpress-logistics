@@ -61,6 +61,20 @@
           "cameraPermission": "SK Xpress uses the camera to take proof-of-delivery photos.",
           "photosPermission": "SK Xpress uses your photos to add bike pictures to the catalogue."
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "buildArchs": [
+              "armeabi-v7a",
+              "arm64-v8a"
+            ],
+            "useLegacyPackaging": true,
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
       ]
     ],
     "experiments": {
