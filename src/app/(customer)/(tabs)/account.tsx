@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 
 import { Button, Card, Divider, KeyValue, Screen, Stack, T } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { openGuide } from '@/lib/links';
 import { displayPhone } from '@/lib/phone';
 import { supabase } from '@/lib/supabase';
 import { useQuery } from '@/lib/use-query';
@@ -39,6 +40,7 @@ export default function Account() {
         ) : null}
       </Stack>
 
+      <Button title="How to use the app" variant="secondary" icon="book-outline" onPress={() => openGuide('c-start')} />
       <Button title="Change password" variant="secondary" icon="key-outline" onPress={() => router.push('/change-password')} />
       <Button title="Sign out" variant="danger" icon="log-out-outline" onPress={signOut} />
     </Screen>

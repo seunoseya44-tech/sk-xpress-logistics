@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, IconBubble, Logo, Row, Screen, SectionTitle, T, type IconName } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { openGuide } from '@/lib/links';
 import { naira } from '@/lib/format';
 import { supabase } from '@/lib/supabase';
 import { useQuery } from '@/lib/use-query';
@@ -110,6 +111,7 @@ export default function AdminDashboard() {
           </Pressable>
         ))}
       </View>
+      <Button title="User guide" variant="secondary" icon="book-outline" onPress={() => openGuide()} />
     </Screen>
   );
 }

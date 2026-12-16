@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E84C05">
+<title>How to use SK Xpress Logistics: user guide</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root{--o:#E84C05;--o-soft:#FDECE4;--n:#031A3A;--bg:#F5F6F8;--line:#E3E6EB;--text:#17202E;--muted:#5B6575;--ok:#12805C;--ok-soft:#E3F5EE}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+  a{color:var(--o)}
+  header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+  header.top .in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+  header.top img{height:34px}
+  header.top .title{font-weight:700;color:var(--n)}
+  header.top .sp{flex:1}
+  .btn{display:inline-block;background:var(--o);color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:10px;font-size:15px;white-space:nowrap}
+  .btn.ghost{background:transparent;color:var(--o);border:1px solid var(--line)}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:240px 1fr;gap:40px}
+  nav.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:14px}
+  nav.toc b{display:block;margin:18px 0 6px;color:var(--n);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-left:2px solid var(--line)}
+  nav.toc a:hover{color:var(--o);border-color:var(--o)}
+  main{min-width:0}
+  .hero{background:var(--n);color:#fff;border-radius:20px;padding:36px 32px;margin-bottom:28px}
+  .hero h1{margin:0 0 8px;font-size:32px;line-height:1.2}
+  .hero p{margin:0;color:#C9D3E3;max-width:640px}
+  .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 0}
+  .role{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px}
+  .role b{display:block;color:#fff}
+  .role span{font-size:14px;color:#C9D3E3}
+  section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 30px;margin:0 0 22px}
+  h2{margin:0 0 6px;font-size:24px;color:var(--n)}
+  h2 .tag{font-size:12px;font-weight:700;vertical-align:middle;background:var(--o-soft);color:var(--o);padding:3px 9px;border-radius:99px;margin-left:8px}
+  h3{margin:26px 0 8px;font-size:18px;color:var(--n)}
+  .lead{color:var(--muted);margin:0 0 10px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start;margin-top:14px}
+  .row + .row{border-top:1px dashed var(--line);padding-top:22px;margin-top:22px}
+  .shots{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+  .row:has(.shots figure + figure){grid-template-columns:1fr}
+  .row:has(.shots figure + figure) .shots{justify-content:flex-start;gap:20px}
+  figure{margin:0;text-align:center}
+  figure img{display:block;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px rgba(3,26,58,.08);background:var(--bg)}
+  figure.phone img{width:230px}
+  figure.wide img{width:360px}
+  figcaption{font-size:13px;color:var(--muted);margin-top:6px;max-width:360px}
+  ol,ul{padding-left:22px;margin:8px 0}
+  li{margin:4px 0}
+  .ui{font-weight:700;color:var(--n);white-space:nowrap}
+  .tip{background:var(--o-soft);border-radius:12px;padding:12px 16px;margin:14px 0 0;font-size:15px}
+  .tip b{color:var(--o)}
+  .ok{background:var(--ok-soft)}
+  .ok b{color:var(--ok)}
+  .check{list-style:none;padding:0}
+  .check li{padding:10px 14px 10px 46px;border:1px solid var(--line);border-radius:12px;margin:8px 0;position:relative}
+  .check li::before{content:attr(data-n);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--o);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+  .flow span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+  .flow i{color:var(--muted);font-style:normal}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
+  @media (max-width:980px){
+    .wrap{grid-template-columns:1fr}
+    nav.toc{position:static;max-height:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 16px 14px}
+    .row{grid-template-columns:1fr}
+    .shots{justify-content:center}
+  }
+  @media (max-width:520px){
+    section{padding:22px 18px}
+    .hero{padding:26px 20px}
+    .hero h1{font-size:26px}
+    figure.wide img{width:100%}
+    figure.phone img{width:200px}
+    header.top .title{display:none}
+    header.top .in{gap:8px;padding:10px 14px}
+    header.top img{height:28px}
+    .btn{padding:8px 11px;font-size:14px}
+  }
+  @media print{
+    header.top,nav.toc{display:none}
+    .wrap{display:block}
+    section{break-inside:avoid-page;border:none;padding:0 0 20px}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="/"><img src="img/logo.png" alt="SK Xpress Logistics"></a>
+  <span class="title">User guide</span>
+  <span class="sp"></span>
+  <a class="btn ghost" href="https://track.skxpress.com.ng">Track a parcel</a>
+  <a class="btn" href="/">Open the app</a>
+</div></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <b>Start here</b>
+  <a href="#start">Getting started</a>
+  <a href="#setup">Admin: first-time setup</a>
+  <b>Admin (office)</b>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#pricing">Pricing &amp; settings</a>
+  <a href="#catalogue">Bike catalogue</a>
+  <a href="#users">Users &amp; passwords</a>
+  <a href="#plans">Bike plans &amp; dues</a>
+  <a href="#deliveries">Deliveries</a>
+  <a href="#orders">Bike orders</a>
+  <b>Customers</b>
+  <a href="#c-start">Sign up &amp; home</a>
+  <a href="#c-book">Book a delivery</a>
+  <a href="#c-track">Follow a delivery</a>
+  <a href="#c-bike">Buy a bike</a>
+  <a href="#c-plan">Pay remittance / hire purchase</a>
+  <a href="#c-account">Activity &amp; account</a>
+  <b>Riders</b>
+  <a href="#rider">Rider app</a>
+  <b>Everyone</b>
+  <a href="#track">Parcel tracking</a>
+  <a href="#help">Problems &amp; answers</a>
+</nav>
+
+<main>
+<div class="hero">
+  <h1>How to use SK Xpress Logistics</h1>
+  <p>One system for deliveries, bike sales, weekly remittance and hire purchase. The office works from this website; customers and riders use the Android app. Both show the same live information.</p>
+  <div class="roles">
+    <div class="role"><b>Admin (office)</b><span>Prices, bikes, users, plans, riders, cash</span></div>
+    <div class="role"><b>Customer</b><span>Book deliveries, buy bikes, pay plans</span></div>
+    <div class="role"><b>Rider</b><span>Receive jobs, update status, proof photo</span></div>
+    <div class="role"><b>Anyone</b><span>Track a parcel with its code</span></div>
+  </div>
+</div>
+
+<!-- GETTING STARTED -->
+<section id="start">
+  <h2>Getting started</h2>
+  <p class="lead">Everyone signs in with a Nigerian phone number and a password. The app opens the right screens for each person's role automatically.</p>
+  <div class="row">
+    <div>
+      <h3>Where to sign in</h3>
+      <ul>
+        <li><b>Office staff:</b> on a laptop at <a href="https://admin.skxpress.com.ng">admin.skxpress.com.ng</a>.</li>
+        <li><b>Customers and riders:</b> in the SK Xpress Android app. The website works on phones too.</li>
+      </ul>
+      <h3>Who creates accounts</h3>
+      <ul>
+        <li><b>Customers</b> create their own account with <span class="ui">Create an account</span>.</li>
+        <li><b>Riders, existing bike holders and office staff</b> are created by the admin under <a href="#users">Users</a>. The admin gives them their phone number and starting password, and they change it after their first sign-in.</li>
+      </ul>
+      <h3>Installing the Android app</h3>
+      <ol>
+        <li>Open the app download link on the phone, or send it over WhatsApp, and download it.</li>
+        <li>Tap the downloaded file. If Android blocks it, allow <span class="ui">Install unknown apps</span> for the browser or WhatsApp.</li>
+        <li>Open <b>SK Xpress Logistics</b> and sign in.</li>
+      </ol>
+    </div>
+    <div class="shots">
+      <figure class="phone"><img src="img/sign-in.jpg" alt="Sign-in screen" loading="lazy"><figcaption>Sign in</figcaption></figure>
+      <figure class="phone"><img src="img/sign-up.jpg" alt="Create account screen" loading="lazy"><figcaption>Create an account</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section id="setup">
+  <h2>Admin: first-time setup <span class="tag">Do once</span></h2>
+  <p class="lead">Complete these five steps, in order, before customers start using the app.</p>
+  <ul class="check">
+    <li data-n="1"><b>Delivery areas.</b> Add every area SK Xpress serves. <a href="#pricing">How</a></li>
+    <li data-n="2"><b>Prices and support contacts.</b> Set the price between areas, the default price, package-size charges, and the support phone and WhatsApp number. <a href="#pricing">How</a></li>
+    <li data-n="3"><b>Bike catalogue.</b> List the bikes for sale, with photos. <a href="#catalogue">How</a></li>
+    <li data-n="4"><b>Accounts.</b> Create accounts for every rider, every existing bike holder and other office staff. <a href="#users">How</a></li>
+    <li data-n="5"><b>Bike plans.</b> Give each existing bike holder their weekly remittance or hire-purchase plan. <a href="#plans">How</a></li>
+  </ul>
+  <p class="tip"><b>Tip:</b> The six sample areas (Ikeja, Yaba, Surulere, Lekki, Victoria Island, Ikorodu) are placeholders. Keep the ones you serve, and tap the others to hide them.</p>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <h2>Dashboard</h2>
+  <p class="lead">The first screen after an admin signs in. It shows what needs attention today.</p>
+  <div class="row">
+    <div>
+      <h3>The four numbers</h3>
+      <ul>
+        <li><b>Awaiting rider:</b> new deliveries that still need a rider.</li>
+        <li><b>In progress:</b> deliveries a rider is working on.</li>
+        <li><b>Collected this week:</b> money received since Monday: online payments plus cash recorded against bike plans.</li>
+        <li><b>Overdue dues:</b> remittance or hire-purchase payments past their due date, with the count in brackets.</li>
+      </ul>
+      <h3>The six tiles</h3>
+      <p>Tap a tile to open that area. An orange badge on a tile means items are waiting for you there.</p>
+      <p>The <span class="ui">Password</span> button at the top changes your own password; <span class="ui">Sign out</span> logs you out.</p>
+    </div>
+    <div class="shots"><figure class="wide"><img src="img/admin-dashboard.jpg" alt="Admin dashboard" loading="lazy"><figcaption>Admin dashboard</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <h2>Pricing &amp; settings</h2>
+  <p class="lead">Areas, delivery prices and the contacts customers see. Changes apply to new bookings straight away; existing bookings keep their price.</p>
+  <div class="row">
+    <div>
+      <h3>Delivery areas</h3>
+      <ol>
+        <li>Type the area name in <span class="ui">New area</span>, for example Ikeja.</li>
+        <li>Tap <span class="ui">Add area</span>.</li>
+        <li>To stop offering an area, tap it to hide it. Tap it again to show it.</li>
+      </ol>
+      <p>Customers choose a pickup area and a drop-off area when they book.</p>
+    </div>
+    <div class="shots"><figure class="wide"><img src="img/admin-pricing-areas.jpg" alt="Delivery areas" loading="lazy"><figcaption>Delivery areas</figcaption></figure></div>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Rates between areas</h3>
+      <ol>
+        <li>Under <span class="ui">From</span>, tap the first area.</li>
+        <li>Under <span class="ui">To</span>, tap the second area.</li>
+        <li>Enter the <span class="ui">Price</span> and tap <span class="ui">Save rate</span>.</li>
+      </ol>
+      <p>The same price applies in both directions (Ikeja to Yaba and Yaba to Ikeja). Saved rates are listed below the button. Saving a rate for the same two areas again replaces the old price.</p>
+    </div>
+    <div class="shots"><figure class="wide"><img src="img/admin-pricing-rates.jpg" alt="Rates between areas" loading="lazy"><figcaption>Rates between areas</figcaption></figure></div>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Defaults &amp; support</h3>
+      <ul>
+        <li><b>Default delivery price:</b> used for any pair of areas without its own rate.</li>
+        <li><b>Extra charge</b> for small, medium and large packages: added on top of the rate.</li>
+        <li><b>Support phone:</b> for the customer's <span class="ui">Call SK Xpress</span> button, for example +2348031234567.</li>
+        <li><b>WhatsApp number:</b> for <span class="ui">Chat on WhatsApp</span>, written without the +, for example 2348031234567.</li>
+      </ul>
+      <p>Tap <span class="ui">Save settings</span> when done.</p>
+      <p class="tip"><b>Example:</b> Ikeja to Yaba is ₦2,500 and a medium package adds ₦500, so the customer pays ₦3,000.</p>
+    </div>
+    <div class="shots"><figure class="wide"><img src="img/admin-pricing-settings.jpg" alt="Defaults and support settings" loading="lazy"><figcaption>Defaults &amp; support</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section id="catalogue">
+  <h2>Bike catalogue</h2>
+  <p class="lead">The bikes customers can buy outright in the app.</p>
+  <div class="row">
+    <div>
+      <h3>Add a bike</h3>
+      <ol>
+        <li>Tap <span class="ui">Add bike</span>.</li>
+        <li>Tap <span class="ui">Add photo</span> and choose a clear picture of the bike.</li>
+        <li>Enter the <span class="ui">Name</span> (for example Bajaj Boxer BM 150), <span class="ui">Price</span>, a short <span class="ui">Description</span> and the <span class="ui">Units in stock</span>.</li>
+        <li>Tap <span class="ui">Save bike</span>.</li>
+      </ol>
+      <h3>Change or remove a bike</h3>
+      <p>Tap a bike in the list to edit its details or photo. To stop selling it, tap <span class="ui">Visible to customers</span> so it changes to <b>Hidden from customers</b>, then <span class="ui">Save bike</span>. Its past orders are kept.</p>
+    </div>
+    <div class="shots">
+      <figure class="wide"><img src="img/admin-bikes.jpg" alt="Bike catalogue list" loading="lazy"><figcaption>Bike catalogue</figcaption></figure>
+      <figure class="wide"><img src="img/admin-bike-new.jpg" alt="New bike form" loading="lazy"><figcaption>Adding a bike</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- USERS -->
+<section id="users">
+  <h2>Users &amp; passwords</h2>
+  <p class="lead">Create accounts for riders, bike holders and staff, help people who forgot their password, and remove access.</p>
+  <div class="row">
+    <div>
+      <h3>Create an account</h3>
+      <ol>
+        <li>Tap <span class="ui">Add user</span>.</li>
+        <li>Enter the <span class="ui">Full name</span>, <span class="ui">Phone number</span> and a <span class="ui">Starting password</span> (at least 6 characters).</li>
+        <li>Choose the <span class="ui">Role</span>:
+          <ul>
+            <li><b>Customer / bike holder</b> for customers and anyone paying remittance or hire purchase.</li>
+            <li><b>Dispatch rider</b> for riders.</li>
+            <li><b>Admin</b> for office staff. Admins can see and change everything.</li>
+          </ul>
+        </li>
+        <li>Tap <span class="ui">Create account</span>, then send the person their phone number and starting password.</li>
+      </ol>
+    </div>
+    <div class="shots"><figure class="wide"><img src="img/admin-user-new.jpg" alt="New account form" loading="lazy"><figcaption>Creating an account</figcaption></figure></div>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Find, reset a password, or deactivate</h3>
+      <ol>
+        <li>Search by name or phone, or filter by <span class="ui">Customers</span>, <span class="ui">Riders</span> or <span class="ui">Admins</span>.</li>
+        <li>Tap the person to open <b>Manage</b>.</li>
+        <li><b>Forgot password:</b> type a <span class="ui">New password</span>, tap <span class="ui">Reset password</span>, then send it to them. Their old password stops working immediately.</li>
+        <li><b>Someone has left:</b> tap <span class="ui">Deactivate account</span> to remove their access. <span class="ui">Reactivate account</span> restores it.</li>
+      </ol>
+    </div>
+    <div class="shots">
+      <figure class="wide"><img src="img/admin-users.jpg" alt="Users list" loading="lazy"><figcaption>Users list</figcaption></figure>
+      <figure class="wide"><img src="img/admin-user-manage.jpg" alt="Manage a user" loading="lazy"><figcaption>Manage: reset password or deactivate</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <h2>Bike plans &amp; dues</h2>
+  <p class="lead">A bike plan records what a bike holder owes: a fixed weekly remittance, or hire-purchase instalments until the bike is paid off. The system creates each period's amount due ("due") automatically every morning.</p>
+  <div class="row">
+    <div>
+      <h3>Create a plan</h3>
+      <ol>
+        <li>Make sure the holder has an account (see <a href="#users">Users</a>).</li>
+        <li>Open <span class="ui">Bike plans</span> and tap <span class="ui">New bike plan</span>.</li>
+        <li>Enter the holder's phone number and tap <span class="ui">Find</span>.</li>
+        <li>Choose the <span class="ui">Plan</span>: <b>Weekly remittance</b> or <b>Hire purchase</b>, and <span class="ui">How often</span>: Weekly or Monthly.</li>
+        <li>Enter the <span class="ui">Bike plate / chassis number</span>, the <span class="ui">Instalment amount</span> and the <span class="ui">Start date</span>.</li>
+        <li>For hire purchase only: enter the <span class="ui">Total hire purchase amount</span> and anything <span class="ui">Already paid before using the app</span>.</li>
+        <li>Tap <span class="ui">Create plan</span>.</li>
+      </ol>
+      <p>The holder now sees a <b>Pay remittance</b> or <b>Pay hire purchase</b> tile in their app, with the amount they owe.</p>
+    </div>
+    <div class="shots">
+      <figure class="wide"><img src="img/admin-plans.jpg" alt="Bike plans list" loading="lazy"><figcaption>All bike plans</figcaption></figure>
+      <figure class="wide"><img src="img/admin-plan-new.jpg" alt="New bike plan form" loading="lazy"><figcaption>New bike plan</figcaption></figure>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Manage a plan</h3>
+      <p>Tap a plan to see the holder, bike plate, instalment, <b>Total paid</b> and <b>Currently owed</b>, with every due listed below.</p>
+      <ul>
+        <li><span class="ui">Record cash</span>: when the holder pays at the office, enter the amount on that due.</li>
+        <li><span class="ui">Waive</span>: cancels one due, for example a week the bike was in for repair.</li>
+        <li><span class="ui">Create this period's dues</span>: adds the current period's due now instead of waiting for the next morning.</li>
+        <li><span class="ui">Suspend plan</span>: stops new dues being created; <span class="ui">Reactivate plan</span> starts them again.</li>
+      </ul>
+      <p>Due statuses: <b>Unpaid</b>, <b>Part paid</b>, <b>Paid</b>, <b>Waived</b>. A due shows in red with "overdue" once its date has passed.</p>
+      <p class="tip ok"><b>Hire purchase:</b> the last due is never more than the balance left, and the plan closes by itself when the full amount is paid.</p>
+    </div>
+    <div class="shots">
+      <figure class="wide"><img src="img/admin-plan-detail.jpg" alt="Bike plan details" loading="lazy"><figcaption>Plan details</figcaption></figure>
+      <figure class="wide"><img src="img/admin-plan-dues.jpg" alt="Dues list with Record cash and Waive" loading="lazy"><figcaption>Dues: record cash or waive</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERIES -->
+<section id="deliveries">
+  <h2>Deliveries</h2>
+  <p class="lead">Every booking from customers. Check this several times a day.</p>
+  <div class="flow"><span>Awaiting rider</span><i>→</i><span>Rider assigned</span><i>→</i><span>Picked up</span><i>→</i><span>On the way</span><i>→</i><span>Delivered</span></div>
+  <p>The admin assigns the rider. The rider moves the delivery through the remaining steps from their app, and this screen updates live.</p>
+  <div class="row">
+    <div>
+      <h3>Find a delivery</h3>
+      <p>Filters: <span class="ui">Open</span> (anything not finished), <span class="ui">Awaiting rider</span>, <span class="ui">Delivered</span>, <span class="ui">Cancelled</span>, <span class="ui">All</span>. Or search by tracking code, name or phone.</p>
+      <h3>Assign a rider</h3>
+      <ol>
+        <li>Open a delivery that is <b>Awaiting rider</b>.</li>
+        <li>Under <span class="ui">Assign a rider</span>, tap the rider's name.</li>
+        <li>Tap <span class="ui">Assign rider</span>. The job appears on the rider's phone straight away.</li>
+      </ol>
+    </div>
+    <div class="shots">
+      <figure class="wide"><img src="img/admin-deliveries.jpg" alt="Deliveries list" loading="lazy"><figcaption>Deliveries list</figcaption></figure>
+      <figure class="wide"><img src="img/admin-delivery-assign.jpg" alt="Assign a rider" loading="lazy"><figcaption>Assigning a rider</figcaption></figure>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Cash payments and cancelling</h3>
+      <ul>
+        <li>Below the progress steps are the pickup and drop-off details, the package, the fee and how the customer is paying.</li>
+        <li>For <b>Pay at pickup</b> or <b>Pay on delivery</b> jobs, tap <span class="ui">Mark cash as received</span> once the rider hands the money to the office.</li>
+        <li><span class="ui">Cancel delivery</span> stops a job that will not go ahead.</li>
+      </ul>
+    </div>
+    <div class="shots"><figure class="wide"><img src="img/admin-delivery-actions.jpg" alt="Delivery details and actions" loading="lazy"><figcaption>Delivery details, cash and cancel</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- ORDERS -->
+<section id="orders">
+  <h2>Bike orders</h2>
+  <p class="lead">Outright bike purchases made in the app.</p>
+  <div class="row">
+    <div>
+      <div class="flow"><span>Awaiting payment</span><i>→</i><span>Paid</span><i>→</i><span>Processing</span><i>→</i><span>Delivered</span></div>
+      <ol>
+        <li>Paid orders appear under <span class="ui">To process</span>, with the customer, phone and delivery address.</li>
+        <li>Tap <span class="ui">Start processing</span> while you prepare the bike and papers.</li>
+        <li>Tap <span class="ui">Mark delivered</span> when the customer has the bike.</li>
+      </ol>
+      <p>Orders under <span class="ui">Awaiting payment</span> were started but not paid; nothing needs doing until they are.</p>
+    </div>
+    <div class="shots"><figure class="wide"><img src="img/admin-bike-orders.jpg" alt="Bike orders" loading="lazy"><figcaption>Bike orders to process</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- CUSTOMER -->
+<section id="c-start">
+  <h2>Customer: sign up &amp; home <span class="tag">App</span></h2>
+  <p class="lead">Customers create their own account. Bike holders sign in with the details the office gave them.</p>
+  <div class="row">
+    <div>
+      <h3>Create an account</h3>
+      <ol>
+        <li>On the sign-in screen, tap <span class="ui">Create an account</span>.</li>
+        <li>Enter your full name, phone number and a password of at least 6 characters.</li>
+        <li>Tap <span class="ui">Create account</span>. You are signed in straight away.</li>
+      </ol>
+      <h3>The home screen</h3>
+      <ul>
+        <li><b>Due this period</b> (bike holders only): what you owe now, with <span class="ui">Pay now</span>.</li>
+        <li><span class="ui">Book delivery</span> and <span class="ui">Purchase bike</span>.</li>
+        <li><span class="ui">Pay remittance</span> or <span class="ui">Pay hire purchase</span>, shown only to bike holders.</li>
+        <li><b>Active deliveries:</b> tap one to follow it.</li>
+        <li>The search icon at the top tracks any parcel by code.</li>
+      </ul>
+    </div>
+    <div class="shots"><figure class="phone"><img src="img/cust-home.jpg" alt="Customer home screen" loading="lazy"><figcaption>Customer home</figcaption></figure></div>
+  </div>
+</section>
+
+<section id="c-book">
+  <h2>Customer: book a delivery <span class="tag">App</span></h2>
+  <div class="row">
+    <div>
+      <ol>
+        <li>Tap <span class="ui">Book delivery</span>.</li>
+        <li><b>Pickup:</b> choose the area, enter the address, and check the contact name and phone (your own details are filled in).</li>
+        <li><b>Drop-off:</b> choose the area and enter the address, recipient name and recipient phone.</li>
+        <li><b>Package:</b> describe what you are sending and pick the size: Small, Medium or Large. Add notes for the rider if needed.</li>
+        <li><b>Payment:</b> choose <span class="ui">Pay now (card / transfer)</span>, <span class="ui">Pay at pickup</span> or <span class="ui">Pay on delivery</span>.</li>
+        <li>The <b>Delivery fee</b> at the bottom updates as you choose. Tap <span class="ui">Book &amp; pay</span>.</li>
+        <li>For Pay now, the secure Paystack page opens. Pay by card, bank transfer or USSD, and you return to the app.</li>
+      </ol>
+      <p class="tip"><b>Price:</b> the fee is the rate between the two areas plus any package-size charge, set by the office. The price shown is the price charged.</p>
+    </div>
+    <div class="shots">
+      <figure class="phone"><img src="img/cust-book-1.jpg" alt="Book a delivery: pickup and drop-off" loading="lazy"><figcaption>Pickup and drop-off</figcaption></figure>
+      <figure class="phone"><img src="img/cust-book-2.jpg" alt="Book a delivery: package and payment" loading="lazy"><figcaption>Package and payment</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="c-track">
+  <h2>Customer: follow a delivery <span class="tag">App</span></h2>
+  <div class="row">
+    <div>
+      <ul>
+        <li>Every booking gets a tracking code such as <b>SKXZNHU8Y</b>.</li>
+        <li>The steps tick off live as the rider picks up and delivers, with the time of each step.</li>
+        <li><span class="ui">Share tracking code</span> sends the recipient a link such as track.skxpress.com.ng/SKXZNHU8Y, so they can follow it without the app.</li>
+        <li>Below are the pickup and drop-off details, package, fee and payment status. Unpaid online bookings show a <span class="ui">Pay ₦…</span> button.</li>
+        <li>An unpaid booking can be cancelled with <span class="ui">Cancel delivery</span> until a rider picks it up.</li>
+        <li>After delivery, the rider's proof photo appears here.</li>
+      </ul>
+    </div>
+    <div class="shots"><figure class="phone"><img src="img/cust-delivery.jpg" alt="Delivery progress screen" loading="lazy"><figcaption>Delivery in progress</figcaption></figure></div>
+  </div>
+</section>
+
+<section id="c-bike">
+  <h2>Customer: buy a bike <span class="tag">App</span></h2>
+  <div class="row">
+    <div>
+      <ol>
+        <li>Tap <span class="ui">Purchase bike</span> to see the bikes for sale.</li>
+        <li>Tap a bike to see its photo, price and description.</li>
+        <li>Enter the <span class="ui">Delivery address</span> where the bike should be brought.</li>
+        <li>Tap <span class="ui">Buy for ₦…</span> and pay on the secure Paystack page.</li>
+      </ol>
+      <p>The order appears under <b>Activity → Bike orders</b> and moves from Paid to Processing to Delivered as the office prepares it.</p>
+      <p class="tip"><b>Instalments:</b> to buy on hire purchase, contact SK Xpress. The office sets up the plan.</p>
+    </div>
+    <div class="shots">
+      <figure class="phone"><img src="img/cust-bikes.jpg" alt="Bikes for sale" loading="lazy"><figcaption>Bikes for sale</figcaption></figure>
+      <figure class="phone"><img src="img/cust-bike-detail.jpg" alt="Bike details and buy button" loading="lazy"><figcaption>Bike details</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="c-plan">
+  <h2>Customer: pay remittance or hire purchase <span class="tag">App</span></h2>
+  <div class="row">
+    <div>
+      <ol>
+        <li>On the home screen, tap <span class="ui">Pay remittance</span> or <span class="ui">Pay hire purchase</span> (or <span class="ui">Pay now</span> on the <b>Due this period</b> card).</li>
+        <li>The top card shows your bike plate, the plan, the instalment and how much you have paid so far. Hire purchase also shows the balance left to own the bike.</li>
+        <li>Under <b>To pay</b>, tap <span class="ui">Pay</span> beside an amount and complete payment on the Paystack page.</li>
+      </ol>
+      <p>Paid amounts move to the history straight away. Cash paid at the office also shows here once the office records it.</p>
+    </div>
+    <div class="shots"><figure class="phone"><img src="img/cust-plan.jpg" alt="Weekly remittance screen" loading="lazy"><figcaption>Weekly remittance</figcaption></figure></div>
+  </div>
+</section>
+
+<section id="c-account">
+  <h2>Customer: activity &amp; account <span class="tag">App</span></h2>
+  <div class="row">
+    <div>
+      <h3>Activity</h3>
+      <p>All your past and current <span class="ui">Deliveries</span>, <span class="ui">Bike orders</span> and <span class="ui">Payments</span>.</p>
+      <h3>Account</h3>
+      <ul>
+        <li>Your name and phone number.</li>
+        <li><span class="ui">Call SK Xpress</span> and <span class="ui">Chat on WhatsApp</span> for help.</li>
+        <li><span class="ui">Change password</span>: enter your current password, then the new one twice. Riders and admins use the <span class="ui">Password</span> button at the top of their screen.</li>
+        <li><span class="ui">Sign out</span>.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="phone"><img src="img/cust-activity.jpg" alt="Activity screen" loading="lazy"><figcaption>Activity</figcaption></figure>
+      <figure class="phone"><img src="img/cust-account.jpg" alt="Account screen" loading="lazy"><figcaption>Account</figcaption></figure>
+      <figure class="phone"><img src="img/change-password.jpg" alt="Change password screen" loading="lazy"><figcaption>Change password</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- RIDER -->
+<section id="rider">
+  <h2>Rider app <span class="tag">App</span></h2>
+  <p class="lead">Riders sign in with the phone number and password the office gave them. Change the starting password with the <span class="ui">Password</span> button at the top.</p>
+  <div class="row">
+    <div>
+      <h3>Start of shift</h3>
+      <ol>
+        <li>Turn the switch on so it says <b>You are online</b>, and allow location when the phone asks.</li>
+        <li>Keep the app open while working, so the office and customer can see where you are.</li>
+      </ol>
+      <h3>Your jobs</h3>
+      <p><span class="ui">Active</span> lists jobs assigned to you; <span class="ui">Completed</span> lists finished ones. The top line shows active jobs and deliveries done today.</p>
+    </div>
+    <div class="shots"><figure class="phone"><img src="img/rider-home.jpg" alt="Rider home screen" loading="lazy"><figcaption>Rider home</figcaption></figure></div>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Doing a job</h3>
+      <ol>
+        <li>Tap a job to see pickup and drop-off addresses, contacts, package and payment.</li>
+        <li><span class="ui">Call</span> phones the sender or recipient; <span class="ui">Directions</span> opens the route in the maps app.</li>
+        <li>Tap <span class="ui">Confirm pickup</span> when you collect the parcel.</li>
+        <li>Tap <span class="ui">Start delivery</span> when you leave for the drop-off.</li>
+        <li>At the drop-off, tap <span class="ui">Mark delivered</span> and take a clear photo of the delivered parcel. The job cannot be finished without the photo.</li>
+        <li>For <b>Pay at pickup</b> or <b>Pay on delivery</b> jobs, collect the cash and hand it to the office.</li>
+      </ol>
+      <p>Turn the switch off when your shift ends.</p>
+    </div>
+    <div class="shots"><figure class="phone"><img src="img/rider-job.jpg" alt="Rider job screen" loading="lazy"><figcaption>A job, ready to mark delivered</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- TRACK -->
+<section id="track">
+  <h2>Parcel tracking <span class="tag">Anyone</span></h2>
+  <div class="row">
+    <div>
+      <ol>
+        <li>Open <a href="https://track.skxpress.com.ng">track.skxpress.com.ng</a>, or tap <span class="ui">Track a parcel</span> on the sign-in screen.</li>
+        <li>Enter the tracking code and tap <span class="ui">Track</span>.</li>
+      </ol>
+      <p>A link with the code at the end, such as track.skxpress.com.ng/SKXZNHU8Y, opens the parcel directly. The page shows the current step, the time of each step and the rider's first name, and refreshes every 30 seconds.</p>
+      <p class="tip ok"><b>Private:</b> tracking never shows phone numbers or full addresses, only the areas, so the link is safe to share.</p>
+    </div>
+    <div class="shots">
+      <figure class="phone"><img src="img/track.jpg" alt="Track a parcel" loading="lazy"><figcaption>Enter a code</figcaption></figure>
+      <figure class="phone"><img src="img/track-result.jpg" alt="Tracking result" loading="lazy"><figcaption>Live progress</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- HELP -->
+<section id="help">
+  <h2>Problems &amp; answers</h2>
+  <table>
+    <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Forgot password</td><td>The admin opens <b>Users</b>, taps the person, enters a new password and taps <b>Reset password</b>, then sends it to them.</td></tr>
+      <tr><td>Bike holder sees no Pay tile</td><td>No active plan is linked to their phone number. The admin creates one under <b>Bike plans</b>.</td></tr>
+      <tr><td>Paid, but it still shows unpaid</td><td>Pull down to refresh; confirmation can take up to a minute. If it still shows unpaid, send the Paystack receipt to the office.</td></tr>
+      <tr><td>No price when booking</td><td>Choose both areas. If no price appears, the admin adds a rate for that route or sets a default price.</td></tr>
+      <tr><td>Signed in but features are missing</td><td>The account may be inactive. The admin reactivates it under <b>Users</b>.</td></tr>
+      <tr><td>Rider's location not showing</td><td>The rider must be online, allow location, and keep the app open.</td></tr>
+      <tr><td>Android will not install the app</td><td>Allow <b>Install unknown apps</b> for the browser or WhatsApp used to download it, then tap the file again.</td></tr>
+      <tr><td>Website looks out of date</td><td>Refresh the page; changes can take up to 10 minutes to reach every browser.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>SK Xpress Logistics · <a href="/">Open the app</a> · <a href="https://track.skxpress.com.ng">Track a parcel</a><br>Screens shown use demo data.</footer>
+</main>
+</div>
+</body>
+</html>
