@@ -89,7 +89,7 @@ export default function DeliveryDetail() {
             size="sm"
             variant="secondary"
             icon="share-social-outline"
-            onPress={() => Share.share({ message: `Track your SK Xpress parcel with code ${delivery.tracking_code}` })}
+            onPress={() => Share.share({ message: `Track your SK Xpress parcel (code ${delivery.tracking_code}): https://track.skxpress.com.ng/${delivery.tracking_code}` })}
           />
         </Stack>
       </Card>

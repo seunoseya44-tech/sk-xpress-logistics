@@ -79,8 +79,7 @@
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true,
-      "baseUrl": "/sk-xpress-logistics"
+      "reactCompiler": true
     },
     "extra": {
       "router": {
