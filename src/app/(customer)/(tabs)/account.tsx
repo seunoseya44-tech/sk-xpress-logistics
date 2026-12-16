@@ -1,4 +1,5 @@
 import * as Linking from 'expo-linking';
+import { router } from 'expo-router';
 
 import { Button, Card, Divider, KeyValue, Screen, Stack, T } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
@@ -38,6 +39,7 @@ export default function Account() {
         ) : null}
       </Stack>
 
+      <Button title="Change password" variant="secondary" icon="key-outline" onPress={() => router.push('/change-password')} />
       <Button title="Sign out" variant="danger" icon="log-out-outline" onPress={signOut} />
     </Screen>
   );

@@ -38,7 +38,7 @@ src/lib/            supabase client, auth, payments, formatting, types
 src/theme/          brand colours, spacing, type scale  ← change branding here
 assets/brand/       logo files (wordmark, full, mark)
 supabase/migrations schema, RLS policies, functions, cron
-supabase/functions  paystack-init, paystack-verify, paystack-webhook, admin-create-user
+supabase/functions  paystack-init, paystack-verify, paystack-webhook, admin-create-user, admin-reset-password
 .github/workflows   deploy-web (GitHub Pages), supabase-keepalive
 ```
 
@@ -62,6 +62,7 @@ Create the project **in the client's own Supabase account** so they own their da
    npx supabase functions deploy paystack-init
    npx supabase functions deploy paystack-verify
    npx supabase functions deploy admin-create-user
+   npx supabase functions deploy admin-reset-password
    npx supabase functions deploy paystack-webhook --no-verify-jwt
    ```
 5. Paystack Dashboard → Settings → API Keys & Webhooks → Webhook URL:

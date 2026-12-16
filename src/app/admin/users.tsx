@@ -21,6 +21,9 @@ export default function AdminUsers() {
   const [role, setRole] = useState<Role>('customer');
   const [msg, setMsg] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [selected, setSelected] = useState<Profile | null>(null);
+  const [newPassword, setNewPassword] = useState('');
+  const [resetBusy, setResetBusy] = useState(false);
 
   const { data, loading, reload, refreshing, refresh } = useQuery(async () => {
     let q = supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(500);
@@ -47,11 +50,31 @@ export default function AdminUsers() {
     reload();
   }
 
+  function openUser(p: Profile) {
+    setMsg(null);
+    setNewPassword('');
+    setSelected(selected?.id === p.id ? null : p);
+  }
+
+  async function resetPassword(p: Profile) {
+    setMsg(null);
+    if (newPassword.length < 6) return setMsg({ tone: 'danger', text: 'New password must be at least 6 characters' });
+    if (!(await confirm(`Reset ${p.full_name}'s password?`, 'Their old password will stop working.', 'Reset password'))) return;
+    setResetBusy(true);
+    const { error } = await supabase.functions.invoke('admin-reset-password', { body: { user_id: p.id, password: newPassword } });
+    setResetBusy(false);
+    if (error) return setMsg({ tone: 'danger', text: await errorMessage(error) });
+    setMsg({ tone: 'success', text: `Password reset. Send ${p.full_name.split(' ')[0]} the new password: they sign in with ${displayPhone(p.phone)} and it.` });
+    setNewPassword('');
+    setSelected(null);
+  }
+
   async function toggleActive(p: Profile) {
     const action = p.is_active ? 'Deactivate' : 'Reactivate';
     if (!(await confirm(`${action} ${p.full_name}?`, p.is_active ? 'They will lose access to role features.' : 'They will regain access.', action))) return;
     const { error } = await supabase.from('profiles').update({ is_active: !p.is_active }).eq('id', p.id);
     if (error) setMsg({ tone: 'danger', text: await errorMessage(error) });
+    setSelected(null);
     reload();
   }
 
@@ -92,14 +115,35 @@ export default function AdminUsers() {
         <Loading />
       ) : rows.length ? (
         rows.map((p) => (
-          <ListRow
-            key={p.id}
-            icon={p.role === 'rider' ? 'bicycle-outline' : p.role === 'admin' ? 'shield-checkmark-outline' : 'person-outline'}
-            title={p.full_name || 'No name'}
-            subtitle={`${displayPhone(p.phone)} · ${roleLabel[p.role]}`}
-            right={<Badge label={p.is_active ? 'Active' : 'Inactive'} tone={p.is_active ? 'success' : 'neutral'} />}
-            onPress={() => toggleActive(p)}
-          />
+          <Stack key={p.id} gap={8}>
+            <ListRow
+              icon={p.role === 'rider' ? 'bicycle-outline' : p.role === 'admin' ? 'shield-checkmark-outline' : 'person-outline'}
+              title={p.full_name || 'No name'}
+              subtitle={`${displayPhone(p.phone)} · ${roleLabel[p.role]}`}
+              right={<Badge label={p.is_active ? 'Active' : 'Inactive'} tone={p.is_active ? 'success' : 'neutral'} />}
+              onPress={() => openUser(p)}
+            />
+            {selected?.id === p.id ? (
+              <Card>
+                <Stack>
+                  <SectionTitle title={`Manage ${p.full_name.split(' ')[0] || 'user'}`} action={<Button title="Close" size="sm" variant="ghost" onPress={() => setSelected(null)} />} />
+                  <Field
+                    label="New password"
+                    value={newPassword}
+                    onChangeText={setNewPassword}
+                    autoCapitalize="none"
+                    hint="For someone who forgot their password. At least 6 characters."
+                  />
+                  <Button title="Reset password" icon="key-outline" onPress={() => resetPassword(p)} loading={resetBusy} />
+                  <Button
+                    title={p.is_active ? 'Deactivate account' : 'Reactivate account'}
+                    variant={p.is_active ? 'danger' : 'secondary'}
+                    onPress={() => toggleActive(p)}
+                  />
+                </Stack>
+              </Card>
+            ) : null}
+          </Stack>
         ))
       ) : (
         <EmptyState icon="people-outline" title="No users found" />

@@ -51,7 +51,10 @@ export default function RiderJobs() {
     <Screen refreshing={refreshing} onRefresh={refresh}>
       <Row style={{ justifyContent: 'space-between' }}>
         <Logo size="sm" />
-        <Button title="Sign out" size="sm" variant="ghost" onPress={signOut} />
+        <Row style={{ gap: 4 }}>
+          <Button title="Password" size="sm" variant="ghost" icon="key-outline" onPress={() => router.push('/change-password')} />
+          <Button title="Sign out" size="sm" variant="ghost" onPress={signOut} />
+        </Row>
       </Row>
 
       <View style={{ gap: 4 }}>

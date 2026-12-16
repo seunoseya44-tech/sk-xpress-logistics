@@ -66,7 +66,10 @@ export default function AdminDashboard() {
     <Screen refreshing={refreshing} onRefresh={refresh}>
       <Row style={{ justifyContent: 'space-between' }}>
         <Logo size="sm" />
-        <Button title="Sign out" size="sm" variant="ghost" icon="log-out-outline" onPress={signOut} />
+        <Row style={{ gap: 4 }}>
+          <Button title="Password" size="sm" variant="ghost" icon="key-outline" onPress={() => router.push('/change-password')} />
+          <Button title="Sign out" size="sm" variant="ghost" icon="log-out-outline" onPress={signOut} />
+        </Row>
       </Row>
       <View style={{ gap: 4 }}>
         <T variant="display">Dashboard</T>
